@@ -1,0 +1,40 @@
+name: Starfall 1.8.0 | Verify and attach installation files
+on:
+  push:
+    branches:
+      - 'downloads/starfall-1.8.0-mc26.3'
+permissions:
+  contents: write
+jobs:
+  attach:
+    if: github.repository == 'susu2020oxo/OreChests-Fabric-1.21.10' && github.ref == 'refs/heads/downloads/starfall-1.8.0-mc26.3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Read the installation archive at this commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify both release files
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat downloads/Starfall180.zip.00[1-6] > Starfall-1.8.0-Fabric-26.3-Offline.zip
+          echo '89ea74c425175f205ae5b6d20220edfa36c7f7318c12c25987e7f76591220f5a  Starfall-1.8.0-Fabric-26.3-Offline.zip' | sha256sum -c
+          unzip -p Starfall-1.8.0-Fabric-26.3-Offline.zip mods/Starfall-1.8.0-Fabric-26.3.jar > Starfall-1.8.0-Fabric-26.3.jar
+          echo 'b9387336b5271cb6612ae2584705eb0e1c361a21d4a22a62341b562cdb04fc84  Starfall-1.8.0-Fabric-26.3.jar' | sha256sum -c
+      - name: Attach only to the designated unpublished release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          release=$(gh api 'repos/susu2020oxo/OreChests-Fabric-1.21.10/releases/504396837')
+          jq -e '.draft and .tag_name == "starfall-v1.8.0-mc26.3" and .target_commitish == "803f955a5301f6a2604d2b35ec9d4ba4046e14d2"' <<<"$release"
+          for asset in Starfall-1.8.0-Fabric-26.3.jar Starfall-1.8.0-Fabric-26.3-Offline.zip; do
+            if jq -e --arg asset "$asset" 'any(.assets[]; .name == $asset and .state == "uploaded")' <<<"$release" >/dev/null; then
+              continue
+            fi
+            gh api --method POST "https://uploads.github.com/repos/susu2020oxo/OreChests-Fabric-1.21.10/releases/504396837/assets?name=$asset" -H "Content-Type: application/octet-stream" --input "$asset" --jq '[.name,.size,.digest,.state]'
+          done
+
