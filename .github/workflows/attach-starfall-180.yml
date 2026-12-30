@@ -8,7 +8,7 @@ permissions:
 jobs:
   attach:
     if: github.repository == 'susu2020oxo/OreChests-Fabric-1.21.10' && github.ref == 'refs/heads/downloads/starfall-1.8.0-mc26.3'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 8
     steps:
       - name: Read the installation archive at this commit
@@ -30,6 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           release=$(gh api 'repos/susu2020oxo/OreChests-Fabric-1.21.10/releases/504396837')
+          if jq -e '.draft == false and .tag_name == "starfall-v1.8.0-mc26.3" and (.assets | length == 2)' <<<"$release" >/dev/null; then exit 0; fi
           jq -e '.draft and .tag_name == "starfall-v1.8.0-mc26.3" and .target_commitish == "803f955a5301f6a2604d2b35ec9d4ba4046e14d2"' <<<"$release"
           for asset in Starfall-1.8.0-Fabric-26.3.jar Starfall-1.8.0-Fabric-26.3-Offline.zip; do
             if jq -e --arg asset "$asset" 'any(.assets[]; .name == $asset and .state == "uploaded")' <<<"$release" >/dev/null; then
