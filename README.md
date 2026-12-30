@@ -1,6 +1,6 @@
 ## 星轨漫游 1.8.0 · 巨人故乡与永暮星
 
-[下载模组 JAR](https://github.com/susu2020oxo/OreChests-Fabric-1.21.10/releases/download/starfall-v1.8.0-mc26.3/Starfall-1.8.0-Fabric-26.3.jar)　·　[下载完整安装包 ZIP](https://github.com/susu2020oxo/OreChests-Fabric-1.21.10/releases/download/starfall-v1.8.0-mc26.3/Starfall-1.8.0-Fabric-26.3-Offline.zip)
+[下载模组 JAR](https://github.com/susu2020oxo/OreChests-Fabric-1.21.10/raw/refs/heads/downloads/starfall-1.8.0-mc26.3/downloads/Starfall-1.8.0-Fabric-26.3.jar)　·　[下载完整安装包 ZIP](https://github.com/susu2020oxo/OreChests-Fabric-1.21.10/raw/refs/heads/downloads/starfall-1.8.0-mc26.3/downloads/Starfall-1.8.0-Fabric-26.3-Offline.zip)
 
 适用 Minecraft Java 版 26.3、Fabric Loader 0.20.1 和 Java 25。完整安装包含星轨漫游、Fabric API 0.170.0+26.3、Tectonic 3.1.0+beta3、Lithostitched 2.0.8、地形配置和中文手册。
 
